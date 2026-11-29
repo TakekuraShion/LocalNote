@@ -16,6 +16,7 @@ fun LoginScreen(onLogin: () -> Unit) {
     val loginId = rememberSaveable { mutableStateOf("") }
     val password = rememberSaveable { mutableStateOf("") }
     val message = rememberSaveable { mutableStateOf("") }
+
     ScreenFrame {
         Text("ログイン")
 
@@ -36,21 +37,31 @@ fun LoginScreen(onLogin: () -> Unit) {
             modifier = Modifier.fillMaxWidth()
         )
 
+        // ログインボタンに変更
         Button(onClick = {
-            message.value = "入力したID：" + loginId.value
+
+            message.value = loginError(
+                loginId.value.trim(),password.value
+            )
+            // loginError関数を使ってチェック
+            if (message.value.isEmpty()) {
+                password.value = ""
+                onLogin()
+            }
         }) {
-            Text("入力を確認")
+            Text("ログイン")
         }
+
+        // エラーメッセージや状態メッセージの表示
         Text(message.value)
 
         Button(onClick = {
             loginId.value = ""
             password.value = ""
+            message.value = "" // クリア時についでにメッセージも消す
         }) {
             Text("クリア")
         }
     }
-
 }
-
 
