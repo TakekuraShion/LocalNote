@@ -12,4 +12,6 @@ interface UserDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(user: User): Long
 
+    @Query("SELECT * FROM users WHERE loginId =  :id LIMIT 1")
+    suspend fun findById(id: String):User?
 }
