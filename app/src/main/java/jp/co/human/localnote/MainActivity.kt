@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -86,12 +87,17 @@ fun loginError(id:String,password: String): String{
 
 @Composable
 fun App(){
-    Log.d("shion","hello")
     val nav = rememberNavController()
+    val userId = rememberSaveable { mutableStateOf("") }
     NavHost(navController = nav, startDestination = "login") {
         composable("login") {
             LoginScreen(
-                onLogin = { nav.navigate("home") },
+                onLogin = { id ->
+                    userId.value = id
+                        nav.navigate("home") {
+                            popUpTo("login"){ inclusive = true}
+                        }
+                },
                 onRegister = { nav.navigate("register") }
             )
         }
@@ -99,7 +105,12 @@ fun App(){
             RegisterScreen(onDone = { nav.popBackStack() })
         }
         composable("home"){
-            HomeScreen(onLogout = { nav.popBackStack() })
+            HomeScreen(onLogout = {
+                userId.value = ""
+                nav.navigate("login") {
+                    popUpTo("home") { inclusive = true}
+                }
+            })
         }
     }
 }
