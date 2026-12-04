@@ -1,6 +1,7 @@
 package jp.co.human.localnote
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -85,10 +86,17 @@ fun loginError(id:String,password: String): String{
 
 @Composable
 fun App(){
+    Log.d("shion","hello")
     val nav = rememberNavController()
     NavHost(navController = nav, startDestination = "login") {
         composable("login") {
-            LoginScreen(onLogin = { nav.navigate("home") })
+            LoginScreen(
+                onLogin = { nav.navigate("home") },
+                onRegister = { nav.navigate("register") }
+            )
+        }
+        composable("register"){
+            RegisterScreen(onDone = { nav.popBackStack() })
         }
         composable("home"){
             HomeScreen(onLogout = { nav.popBackStack() })

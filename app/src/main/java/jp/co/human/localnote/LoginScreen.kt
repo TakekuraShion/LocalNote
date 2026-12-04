@@ -3,6 +3,7 @@ package jp.co.human.localnote
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -12,7 +13,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 
 
 @Composable
-fun LoginScreen(onLogin: () -> Unit) {
+fun LoginScreen(onLogin: () -> Unit,onRegister: () -> Unit) {
     val loginId = rememberSaveable { mutableStateOf("") }
     val password = rememberSaveable { mutableStateOf("") }
     val message = rememberSaveable { mutableStateOf("") }
@@ -61,6 +62,10 @@ fun LoginScreen(onLogin: () -> Unit) {
             message.value = "" // クリア時についでにメッセージも消す
         }) {
             Text("クリア")
+        }
+
+        TextButton(onClick = onRegister) {
+            Text("新規ユーザー登録")
         }
     }
 }
